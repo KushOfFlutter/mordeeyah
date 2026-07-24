@@ -90,7 +90,7 @@ h1{
 
     font-family:'Playfair Display',serif;
 
-    font-size:90px;
+    font-size:60px;
 
     color:#111;
 }
@@ -101,7 +101,7 @@ h1{
 
     font-style:italic;
 
-    font-size:88px;
+    font-size:60px;
 
     color:#8f94a3;
 }
@@ -110,7 +110,7 @@ h1{
 
     font-family:'Playfair Display',serif;
 
-    font-size:65px;
+    font-size:60px;
 
     font-style:italic;
 
@@ -885,44 +885,3 @@ font-size:65px;
     box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
 
-/* ================================
-   FLOATING BACKGROUND EFFECTS
-================================ */
-
-#background-effects{
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.floating-item{
-    position: absolute;
-    bottom: -80px;
-    font-size: 24px;
-    opacity: .8;
-    animation: floatUp linear infinite;
-    user-select: none;
-}
-
-@keyframes floatUp{
-
-    0%{
-        transform: translateY(0) rotate(0deg);
-        opacity:0;
-    }
-
-    10%{
-        opacity:.9;
-    }
-
-    90%{
-        opacity:.9;
-    }
-
-    100%{
-        transform: translateY(-120vh) rotate(360deg);
-        opacity:0;
-    }
-}
