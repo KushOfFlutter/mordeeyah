@@ -1,26 +1,40 @@
+console.log("script loaded");
+const jsConfetti = new JSConfetti();
+
 const popButton = document.getElementById("popButton");
 
-popButton.addEventListener("click", () => {
-
+popButton.addEventListener("click", async () => {
     popButton.innerHTML = "🎉 Happy Birthday Mordeeyah!";
 
-    // Main burst
-    confetti({
+    // Left burst
+    await jsConfetti.addConfetti({
+        confettiNumber: 60,
+        confettiRadius: 6,
+        colors: ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1', '#fbb1bd', '#f9bec7']
+    });
 
-                particleCount:705,
+    // Right burst
+    await jsConfetti.addConfetti({
+        confettiNumber: 60,
+        confettiRadius: 6,
+        colors: ['#00bbf9', '#00f5d4', '#9b5de5', '#f15bb5', '#fee440']
+    });
 
-                spread:500,
-
-                startVelocity:120,
-
-                origin:{
-                    x:0.5,
-                    y:0.5
-                }
-
-            });
-
+    // Celebration rain (colored papers)
+    let count = 0;
+    const rain = setInterval(() => {
+        jsConfetti.addConfetti({
+            confettiNumber: 50,
+            confettiRadius: 5,
+            colors: ['#ff0a54', '#00bbf9', '#00f5d4', '#9b5de5', '#f15bb5', '#fee440']
+        });
+        count++;
+        if (count >= 10) {
+            clearInterval(rain);
+        }
+    }, 250);
 });
+
 
 const messages = [
 
@@ -56,7 +70,6 @@ text:"Thank you so much ❤️"
 type:"me",
 names:"Opeyemi",
 text:"You're one of the best soul in this universe."
-
 },
 
 {
@@ -169,6 +182,7 @@ if (showName && msg.names) {
 } else {
     bubble.innerHTML = msg.text;
 }
+
 chat.appendChild(bubble);
 
 chat.scrollTop=chat.scrollHeight;
@@ -200,57 +214,48 @@ ring.style.strokeDasharray = circumference;
 ring.style.strokeDashoffset = 0;
 
 startBtn.addEventListener("click", () => {
-
     startBtn.disabled = true;
-
     let total = 10;
-
     countdown.innerHTML = total;
-
     secondsText.innerHTML = total;
-
     ring.style.strokeDashoffset = 0;
 
     const timer = setInterval(() => {
-
         total--;
-
         countdown.innerHTML = total;
-
         secondsText.innerHTML = total;
 
         const offset = circumference - (total / 10) * circumference;
-
         ring.style.strokeDashoffset = offset;
 
-        if(total <= 0){
-
-            clearInterval(timer);
-
+        if (total <= 0) {
+            clearInterval(timer); // ✅ stop the loop
             countdown.innerHTML = "🎉";
-
             finishMessage.classList.add("show");
 
-            confetti({
+            // ✅ Show birthday message
+            finishMessage.innerHTML = "🎉 Happy Birthday Mordeeyah! 🎉";
 
-                particleCount:700,
-
-                spread:500,
-
-                startVelocity:120,
-
-                origin:{
-                    x:0.5,
-                    y:0.5
+            // ✅ Smooth confetti rain (colored papers)
+            (async () => {
+                for (let i = 0; i < 20; i++) {   // more bursts for smoother rain
+                    await jsConfetti.addConfetti({
+                        confettiNumber: 40,      // fewer per burst
+                        confettiRadius: 3,
+                        colors: [
+                            '#ff0a54', '#ff477e', '#ff7096',
+                            '#00bbf9', '#00f5d4', '#9b5de5',
+                            '#f15bb5', '#fee440'
+                        ]
+                    });
+                    await new Promise(resolve => setTimeout(resolve, 150)); // shorter delay
                 }
-
-            });
-
+            })();
         }
-
-    },1000);
-
+    }, 1000);
 });
+
+
 const memories = document.querySelector(".memories-section");
 
 const memoriesTag = document.querySelector(".memories-tag");

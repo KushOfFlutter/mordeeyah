@@ -450,7 +450,7 @@ p{
 
 #startBtn:hover{
 
-    transform:scale(1.05);
+    transform:scale(2.05);
 
 }
 
@@ -884,4 +884,3 @@ font-size:65px;
     overflow:hidden;
     box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
-
